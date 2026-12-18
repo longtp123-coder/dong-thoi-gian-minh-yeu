@@ -223,9 +223,15 @@
 
     <!-- Thanh nút phụ góc trên -->
     <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
-      <div class="inline-flex items-center gap-2 text-xs bg-white/85 theme-accent-text px-3.5 py-1.5 rounded-full border border-white shadow-sm font-semibold">
-        <i class="fa-solid fa-user-shield"></i>
-        <span>Account: <strong id="active-account-label">NhungBui 💕 KimLong</strong></span>
+      <div class="flex flex-wrap items-center gap-2">
+        <div class="inline-flex items-center gap-2 text-xs bg-white/85 theme-accent-text px-3.5 py-1.5 rounded-full border border-white shadow-sm font-semibold">
+          <i class="fa-solid fa-user-shield"></i>
+          <span>Account: <strong id="active-account-label">Long & Nhung</strong></span>
+        </div>
+        <div id="cloud-sync-badge" class="inline-flex items-center gap-1.5 text-[11px] bg-white/80 text-slate-500 px-3 py-1.5 rounded-full border border-white shadow-sm font-semibold">
+          <i class="fa-solid fa-cloud"></i>
+          <span id="cloud-sync-text">Cloud: Chờ cấu hình</span>
+        </div>
       </div>
 
       <div class="flex flex-wrap justify-end gap-2">
@@ -325,7 +331,7 @@
     <!-- Footer -->
     <footer class="text-center mt-16 pb-28 sm:pb-16 text-slate-500 text-sm font-medium">
       <p class="theme-script text-2xl theme-accent-text mb-1">Forever & Always</p>
-      <p><span id="footer-account-name">Long & Nhung</span> • Dữ liệu tách biệt theo từng account trên trình duyệt</p>
+      <p><span id="footer-account-name">Long & Nhung</span> • Đồng bộ Firebase + bộ nhớ đệm trình duyệt</p>
     </footer>
   </div>
 
@@ -342,7 +348,6 @@
       </h3>
       <p class="text-xs text-slate-500 mb-5">Mỗi account có mật khẩu riêng và kho kỷ niệm, ngày yêu, giao diện tách biệt.</p>
 
-      <!-- Danh sách account hiện có -->
       <div class="mb-5">
         <div class="flex items-center justify-between mb-2">
           <label class="text-xs font-bold uppercase tracking-wider text-slate-500">Danh sách account</label>
@@ -353,7 +358,6 @@
         <div id="account-list-container" class="space-y-2"></div>
       </div>
 
-      <!-- Đổi tên hiển thị & mật khẩu của account hiện tại -->
       <div class="p-4 rounded-2xl bg-slate-50/90 border border-slate-200/80 space-y-3">
         <div class="text-sm font-bold text-slate-700">
           Account hiện tại: <span id="modal-current-account-name" class="theme-accent-text">Long & Nhung</span>
@@ -458,13 +462,11 @@
         <span>Tùy Chỉnh Màu Sắc & Font Chữ</span>
       </h3>
 
-      <!-- Đủ bộ màu có sẵn -->
       <div class="mb-5">
         <label class="block text-sm font-bold text-slate-700 mb-2">Bảng màu có sẵn</label>
         <div id="color-palette-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5"></div>
       </div>
 
-      <!-- Bảng pha màu thủ công -->
       <div class="mb-6 p-4 rounded-2xl bg-slate-50/90 border border-slate-200/80">
         <div class="flex items-center justify-between gap-2 mb-3">
           <label class="text-sm font-bold text-slate-700 flex items-center gap-1.5">
@@ -496,7 +498,6 @@
         </div>
       </div>
 
-      <!-- Chọn font chữ nội dung -->
       <div class="mb-5">
         <label class="block text-sm font-bold text-slate-700 mb-2">Font chữ nội dung</label>
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
@@ -515,7 +516,6 @@
         </div>
       </div>
 
-      <!-- Chọn font chữ tiêu đề & lời nhắn -->
       <div class="mb-6">
         <label class="block text-sm font-bold text-slate-700 mb-2">Font chữ tiêu đề lãng mạn</label>
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
@@ -648,72 +648,56 @@
 
     const colorThemes = [
       {
-        id: 'sky-pastel',
-        name: 'Xanh Pastel',
-        swatch: '#7dd3fc',
+        id: 'sky-pastel', name: 'Xanh Pastel', swatch: '#7dd3fc',
         start: '#f0f9ff', mid: '#e0f2fe', end: '#cde9fc',
         main: '#0284c7', midColor: '#0ea5e9', soft: '#7dd3fc', bgSoft: '#e0f2fe', border: '#bae6fd',
         btnFrom: '#0ea5e9', btnTo: '#2563eb',
         hearts: ['rgba(14, 165, 233, 0.45)', 'rgba(56, 189, 248, 0.5)', 'rgba(2, 132, 199, 0.35)', 'rgba(125, 211, 252, 0.6)']
       },
       {
-        id: 'rose-pastel',
-        name: 'Hồng Phấn',
-        swatch: '#fda4af',
+        id: 'rose-pastel', name: 'Hồng Phấn', swatch: '#fda4af',
         start: '#fff1f2', mid: '#ffe4e6', end: '#fecdd3',
         main: '#e11d48', midColor: '#f43f5e', soft: '#fda4af', bgSoft: '#ffe4e6', border: '#fecdd3',
         btnFrom: '#f43f5e', btnTo: '#e11d48',
         hearts: ['rgba(244, 63, 94, 0.42)', 'rgba(251, 113, 133, 0.48)', 'rgba(225, 29, 72, 0.35)', 'rgba(253, 164, 175, 0.58)']
       },
       {
-        id: 'lavender',
-        name: 'Tím Mộng Mơ',
-        swatch: '#c4b5fd',
+        id: 'lavender', name: 'Tím Mộng Mơ', swatch: '#c4b5fd',
         start: '#f5f3ff', mid: '#ede9fe', end: '#ddd6fe',
         main: '#7c3aed', midColor: '#8b5cf6', soft: '#c4b5fd', bgSoft: '#ede9fe', border: '#ddd6fe',
         btnFrom: '#8b5cf6', btnTo: '#6d28d9',
         hearts: ['rgba(139, 92, 246, 0.42)', 'rgba(167, 139, 250, 0.48)', 'rgba(124, 58, 237, 0.35)', 'rgba(196, 181, 253, 0.58)']
       },
       {
-        id: 'mint',
-        name: 'Xanh Bạc Hà',
-        swatch: '#6ee7b7',
+        id: 'mint', name: 'Xanh Bạc Hà', swatch: '#6ee7b7',
         start: '#ecfdf5', mid: '#d1fae5', end: '#a7f3d0',
         main: '#059669', midColor: '#10b981', soft: '#6ee7b7', bgSoft: '#d1fae5', border: '#a7f3d0',
         btnFrom: '#10b981', btnTo: '#0d9488',
         hearts: ['rgba(16, 185, 129, 0.42)', 'rgba(52, 211, 153, 0.48)', 'rgba(5, 150, 105, 0.35)', 'rgba(110, 231, 183, 0.58)']
       },
       {
-        id: 'peach',
-        name: 'Cam Đào',
-        swatch: '#fdba74',
+        id: 'peach', name: 'Cam Đào', swatch: '#fdba74',
         start: '#fff7ed', mid: '#ffedd5', end: '#fed7aa',
         main: '#ea580c', midColor: '#f97316', soft: '#fdba74', bgSoft: '#ffedd5', border: '#fed7aa',
         btnFrom: '#f97316', btnTo: '#ea580c',
         hearts: ['rgba(249, 115, 22, 0.42)', 'rgba(251, 146, 60, 0.48)', 'rgba(234, 88, 12, 0.35)', 'rgba(253, 186, 116, 0.58)']
       },
       {
-        id: 'ivory-gold',
-        name: 'Vàng Kem',
-        swatch: '#fcd34d',
+        id: 'ivory-gold', name: 'Vàng Kem', swatch: '#fcd34d',
         start: '#fffbeb', mid: '#fef3c7', end: '#fde68a',
         main: '#d97706', midColor: '#f59e0b', soft: '#fcd34d', bgSoft: '#fef3c7', border: '#fde68a',
         btnFrom: '#f59e0b', btnTo: '#d97706',
         hearts: ['rgba(245, 158, 11, 0.42)', 'rgba(251, 191, 36, 0.48)', 'rgba(217, 119, 6, 0.35)', 'rgba(252, 211, 77, 0.58)']
       },
       {
-        id: 'ruby',
-        name: 'Đỏ Ruby',
-        swatch: '#f87171',
+        id: 'ruby', name: 'Đỏ Ruby', swatch: '#f87171',
         start: '#fef2f2', mid: '#fee2e2', end: '#fecaca',
         main: '#dc2626', midColor: '#ef4444', soft: '#f87171', bgSoft: '#fee2e2', border: '#fecaca',
         btnFrom: '#ef4444', btnTo: '#b91c1c',
         hearts: ['rgba(239, 68, 68, 0.42)', 'rgba(248, 113, 113, 0.48)', 'rgba(220, 38, 38, 0.35)', 'rgba(252, 165, 165, 0.58)']
       },
       {
-        id: 'ocean-deep',
-        name: 'Xanh Dương',
-        swatch: '#60a5fa',
+        id: 'ocean-deep', name: 'Xanh Dương', swatch: '#60a5fa',
         start: '#eff6ff', mid: '#dbeafe', end: '#bfdbfe',
         main: '#1d4ed8', midColor: '#2563eb', soft: '#60a5fa', bgSoft: '#dbeafe', border: '#bfdbfe',
         btnFrom: '#3b82f6', btnTo: '#1d4ed8',
@@ -760,7 +744,6 @@
       }
     ];
 
-    // HỆ THỐNG ĐA ACCOUNT (MỖI ACCOUNT CÓ MẬT KHẨU RIÊNG & DỮ LIỆU RIÊNG)
     const ACCOUNTS_KEY = 'long_nhung_accounts_v1';
     const ACTIVE_ACC_KEY = 'long_nhung_active_account_v1';
 
@@ -800,22 +783,14 @@
         const legacyPassword = localStorage.getItem('long_nhung_password') || '1402';
         const legacyTheme = localStorage.getItem('long_nhung_theme') || 'sky-pastel';
         const legacyMix = JSON.parse(localStorage.getItem('long_nhung_custom_mix')) || {
-          accent: '#0284c7',
-          bg: '#e0f2fe',
-          strength: 75
+          accent: '#0284c7', bg: '#e0f2fe', strength: 75
         };
         const legacyBodyFont = localStorage.getItem('long_nhung_body_font') || "'Quicksand', sans-serif";
         const legacyHeadingFont = localStorage.getItem('long_nhung_heading_font') || "'Great Vibes', cursive";
         const legacyScriptFont = localStorage.getItem('long_nhung_script_font') || "'Dancing Script', cursive";
 
         const defaultAccId = 'acc_default_long_nhung';
-        savedAccounts = [
-          {
-            id: defaultAccId,
-            name: 'Long & Nhung',
-            password: legacyPassword
-          }
-        ];
+        savedAccounts = [{ id: defaultAccId, name: 'Long & Nhung', password: legacyPassword }];
 
         createAccountDataBundle(defaultAccId, {
           memoriesData: legacyMemories,
@@ -835,39 +810,39 @@
       return { accounts: savedAccounts, activeAccount: found };
     }
 
-    let { accounts, activeAccount } = initAccountsSystem();
-
-    let memories = [];
-    let startDateStr = '2023-02-14';
-    let currentThemeId = 'sky-pastel';
-    let customMixConfig = { accent: '#0284c7', bg: '#e0f2fe', strength: 75 };
-    let currentBodyFont = "'Quicksand', sans-serif";
-    let currentHeadingFont = "'Great Vibes', cursive";
-    let currentScriptFont = "'Dancing Script', cursive";
-    let activeHeartColors = colorThemes[0].hearts;
+    const initialState = initAccountsSystem();
+    window.accounts = initialState.accounts;
+    window.activeAccount = initialState.activeAccount;
+    window.memories = [];
+    window.startDateStr = '2023-02-14';
+    window.currentThemeId = 'sky-pastel';
+    window.customMixConfig = { accent: '#0284c7', bg: '#e0f2fe', strength: 75 };
+    window.currentBodyFont = "'Quicksand', sans-serif";
+    window.currentHeadingFont = "'Great Vibes', cursive";
+    window.currentScriptFont = "'Dancing Script', cursive";
+    window.activeHeartColors = colorThemes[0].hearts;
 
     function loadAccountState(acc) {
-      activeAccount = acc;
+      window.activeAccount = acc;
       localStorage.setItem(ACTIVE_ACC_KEY, acc.id);
 
-      memories = JSON.parse(localStorage.getItem(accountStorageKey(acc.id, 'memories'))) || [];
-      startDateStr = localStorage.getItem(accountStorageKey(acc.id, 'start_date')) || '2023-02-14';
-      currentThemeId = localStorage.getItem(accountStorageKey(acc.id, 'theme')) || 'sky-pastel';
-      customMixConfig = JSON.parse(localStorage.getItem(accountStorageKey(acc.id, 'custom_mix'))) || {
-        accent: '#0284c7',
-        bg: '#e0f2fe',
-        strength: 75
+      window.memories = JSON.parse(localStorage.getItem(accountStorageKey(acc.id, 'memories'))) || [];
+      window.startDateStr = localStorage.getItem(accountStorageKey(acc.id, 'start_date')) || '2023-02-14';
+      window.currentThemeId = localStorage.getItem(accountStorageKey(acc.id, 'theme')) || 'sky-pastel';
+      window.customMixConfig = JSON.parse(localStorage.getItem(accountStorageKey(acc.id, 'custom_mix'))) || {
+        accent: '#0284c7', bg: '#e0f2fe', strength: 75
       };
-      currentBodyFont = localStorage.getItem(accountStorageKey(acc.id, 'body_font')) || "'Quicksand', sans-serif";
-      currentHeadingFont = localStorage.getItem(accountStorageKey(acc.id, 'heading_font')) || "'Great Vibes', cursive";
-      currentScriptFont = localStorage.getItem(accountStorageKey(acc.id, 'script_font')) || "'Dancing Script', cursive";
+      window.currentBodyFont = localStorage.getItem(accountStorageKey(acc.id, 'body_font')) || "'Quicksand', sans-serif";
+      window.currentHeadingFont = localStorage.getItem(accountStorageKey(acc.id, 'heading_font')) || "'Great Vibes', cursive";
+      window.currentScriptFont = localStorage.getItem(accountStorageKey(acc.id, 'script_font')) || "'Dancing Script', cursive";
 
       updateAccountLabels();
-      applyTheme(currentThemeId, false);
+      applyTheme(window.currentThemeId, false);
       applyFonts(false);
       updateLoveCounter();
       renderAll();
     }
+    window.loadAccountState = loadAccountState;
 
     function updateAccountLabels() {
       const labelEl = document.getElementById('active-account-label');
@@ -877,14 +852,14 @@
       const renameInputEl = document.getElementById('rename-account-input');
       const heroTitleEl = document.getElementById('hero-couple-title');
 
-      if (labelEl) labelEl.textContent = activeAccount.name;
-      if (footerEl) footerEl.textContent = activeAccount.name;
-      if (lockTitleEl) lockTitleEl.textContent = activeAccount.name;
-      if (modalNameEl) modalNameEl.textContent = activeAccount.name;
-      if (renameInputEl) renameInputEl.value = activeAccount.name;
+      if (labelEl) labelEl.textContent = window.activeAccount.name;
+      if (footerEl) footerEl.textContent = window.activeAccount.name;
+      if (lockTitleEl) lockTitleEl.textContent = window.activeAccount.name;
+      if (modalNameEl) modalNameEl.textContent = window.activeAccount.name;
+      if (renameInputEl) renameInputEl.value = window.activeAccount.name;
 
       if (heroTitleEl) {
-        const parts = activeAccount.name.split(/\s*(?:&|\+|❤️|x|vs)\s*/i).map(p => p.trim()).filter(Boolean);
+        const parts = window.activeAccount.name.split(/\s*(?:&|\+|❤️|x|vs)\s*/i).map(p => p.trim()).filter(Boolean);
         if (parts.length === 2) {
           heroTitleEl.innerHTML = `
             <span>${escapeHTML(parts[0])}</span>
@@ -894,10 +869,11 @@
             <span>${escapeHTML(parts[1])}</span>
           `;
         } else {
-          heroTitleEl.innerHTML = `<span>${escapeHTML(activeAccount.name)}</span>`;
+          heroTitleEl.innerHTML = `<span>${escapeHTML(window.activeAccount.name)}</span>`;
         }
       }
     }
+    window.updateAccountLabels = updateAccountLabels;
 
     let uploadedImageBase64 = '';
     let isMusicPlaying = false;
@@ -917,16 +893,11 @@
         .replace(/'/g, '&#39;');
     }
 
-    // TIỆN ÍCH PHA MÀU THỦ CÔNG
     function hexToRgb(hex) {
       const clean = hex.replace('#', '');
       const full = clean.length === 3 ? clean.split('').map(c => c + c).join('') : clean;
       const num = parseInt(full, 16);
-      return {
-        r: (num >> 16) & 255,
-        g: (num >> 8) & 255,
-        b: num & 255
-      };
+      return { r: (num >> 16) & 255, g: (num >> 8) & 255, b: num & 255 };
     }
 
     function rgbToHex(r, g, b) {
@@ -937,25 +908,21 @@
     function mixHex(hexA, hexB, ratioA) {
       const a = hexToRgb(hexA);
       const b = hexToRgb(hexB);
-      return rgbToHex(
-        a.r * ratioA + b.r * (1 - ratioA),
-        a.g * ratioA + b.g * (1 - ratioA),
-        a.b * ratioA + b.b * (1 - ratioA)
-      );
+      return rgbToHex(a.r * ratioA + b.r * (1 - ratioA), a.g * ratioA + b.g * (1 - ratioA), a.b * ratioA + b.b * (1 - ratioA));
     }
 
     function applyTheme(themeId, persist = true) {
       const root = document.documentElement;
       if (themeId === 'custom-mix') {
-        currentThemeId = 'custom-mix';
+        window.currentThemeId = 'custom-mix';
         if (persist) {
-          localStorage.setItem(accountStorageKey(activeAccount.id, 'theme'), 'custom-mix');
-          localStorage.setItem(accountStorageKey(activeAccount.id, 'custom_mix'), JSON.stringify(customMixConfig));
+          localStorage.setItem(accountStorageKey(window.activeAccount.id, 'theme'), 'custom-mix');
+          localStorage.setItem(accountStorageKey(window.activeAccount.id, 'custom_mix'), JSON.stringify(window.customMixConfig));
         }
 
-        const accent = customMixConfig.accent;
-        const bgBase = customMixConfig.bg;
-        const str = customMixConfig.strength / 100;
+        const accent = window.customMixConfig.accent;
+        const bgBase = window.customMixConfig.bg;
+        const str = window.customMixConfig.strength / 100;
 
         const bgStart = mixHex('#ffffff', bgBase, 0.35 + str * 0.25);
         const bgMid = mixHex('#ffffff', bgBase, 0.55 + str * 0.35);
@@ -977,7 +944,7 @@
         root.style.setProperty('--btn-to', btnTo);
 
         const rgb = hexToRgb(accent);
-        activeHeartColors = [
+        window.activeHeartColors = [
           `rgba(${rgb.r}, ${rgb.g}, ${rgb.b}, 0.45)`,
           `rgba(${rgb.r}, ${rgb.g}, ${rgb.b}, 0.32)`,
           `rgba(${rgb.r}, ${rgb.g}, ${rgb.b}, 0.58)`,
@@ -985,9 +952,9 @@
         ];
       } else {
         const theme = colorThemes.find(t => t.id === themeId) || colorThemes[0];
-        currentThemeId = theme.id;
+        window.currentThemeId = theme.id;
         if (persist) {
-          localStorage.setItem(accountStorageKey(activeAccount.id, 'theme'), currentThemeId);
+          localStorage.setItem(accountStorageKey(window.activeAccount.id, 'theme'), window.currentThemeId);
         }
 
         root.style.setProperty('--bg-grad-start', theme.start);
@@ -1001,24 +968,25 @@
         root.style.setProperty('--btn-from', theme.btnFrom);
         root.style.setProperty('--btn-to', theme.btnTo);
 
-        customMixConfig.accent = theme.main;
-        customMixConfig.bg = theme.mid;
-        activeHeartColors = theme.hearts;
+        window.customMixConfig.accent = theme.main;
+        window.customMixConfig.bg = theme.mid;
+        window.activeHeartColors = theme.hearts;
       }
 
       syncMixInputs();
       renderColorPalette();
     }
+    window.applyTheme = applyTheme;
 
     function syncMixInputs() {
       const accentInput = document.getElementById('custom-accent-color');
       const bgInput = document.getElementById('custom-bg-color');
       const rangeInput = document.getElementById('custom-bg-strength');
       const label = document.getElementById('bg-mix-label');
-      if (accentInput) accentInput.value = customMixConfig.accent;
-      if (bgInput) bgInput.value = customMixConfig.bg;
-      if (rangeInput) rangeInput.value = customMixConfig.strength;
-      if (label) label.textContent = `${customMixConfig.strength}%`;
+      if (accentInput) accentInput.value = window.customMixConfig.accent;
+      if (bgInput) bgInput.value = window.customMixConfig.bg;
+      if (rangeInput) rangeInput.value = window.customMixConfig.strength;
+      if (label) label.textContent = `${window.customMixConfig.strength}%`;
     }
 
     function applyManualMix() {
@@ -1027,51 +995,47 @@
       const rangeInput = document.getElementById('custom-bg-strength');
       const label = document.getElementById('bg-mix-label');
 
-      customMixConfig = {
+      window.customMixConfig = {
         accent: accentInput.value,
         bg: bgInput.value,
         strength: Number(rangeInput.value)
       };
-      if (label) label.textContent = `${customMixConfig.strength}%`;
+      if (label) label.textContent = `${window.customMixConfig.strength}%`;
       applyTheme('custom-mix');
     }
 
     function randomizeCustomColor() {
       const hue = Math.floor(Math.random() * 360);
       const hslToHex = (h, s, l) => {
-        s /= 100;
-        l /= 100;
+        s /= 100; l /= 100;
         const k = n => (n + h / 30) % 12;
         const a = s * Math.min(l, 1 - l);
         const f = n => l - a * Math.max(-1, Math.min(k(n) - 3, 9 - k(n), 1));
         return rgbToHex(f(0) * 255, f(8) * 255, f(4) * 255);
       };
-      customMixConfig = {
-        accent: hslToHex(hue, 72, 42),
-        bg: hslToHex(hue, 75, 90),
-        strength: 75
-      };
+      window.customMixConfig = { accent: hslToHex(hue, 72, 42), bg: hslToHex(hue, 75, 90), strength: 75 };
       applyTheme('custom-mix');
     }
 
     function applyFonts(persist = true) {
       const root = document.documentElement;
-      root.style.setProperty('--font-body', currentBodyFont);
-      root.style.setProperty('--font-heading', currentHeadingFont);
-      root.style.setProperty('--font-script', currentScriptFont);
+      root.style.setProperty('--font-body', window.currentBodyFont);
+      root.style.setProperty('--font-heading', window.currentHeadingFont);
+      root.style.setProperty('--font-script', window.currentScriptFont);
       if (persist) {
-        localStorage.setItem(accountStorageKey(activeAccount.id, 'body_font'), currentBodyFont);
-        localStorage.setItem(accountStorageKey(activeAccount.id, 'heading_font'), currentHeadingFont);
-        localStorage.setItem(accountStorageKey(activeAccount.id, 'script_font'), currentScriptFont);
+        localStorage.setItem(accountStorageKey(window.activeAccount.id, 'body_font'), window.currentBodyFont);
+        localStorage.setItem(accountStorageKey(window.activeAccount.id, 'heading_font'), window.currentHeadingFont);
+        localStorage.setItem(accountStorageKey(window.activeAccount.id, 'script_font'), window.currentScriptFont);
       }
       highlightFontButtons();
     }
+    window.applyFonts = applyFonts;
 
     function renderColorPalette() {
       const grid = document.getElementById('color-palette-grid');
       if (!grid) return;
       grid.innerHTML = colorThemes.map(t => {
-        const active = t.id === currentThemeId ? 'ring-2 ring-slate-800 border-slate-800 bg-white' : 'border-slate-200 bg-white/80 hover:bg-white';
+        const active = t.id === window.currentThemeId ? 'ring-2 ring-slate-800 border-slate-800 bg-white' : 'border-slate-200 bg-white/80 hover:bg-white';
         return `
           <button type="button" onclick="applyTheme('${t.id}')" class="flex items-center gap-2 p-2 rounded-xl border ${active} transition text-left">
             <span class="w-5 h-5 rounded-full shrink-0 border border-black/10" style="background: ${t.swatch};"></span>
@@ -1083,13 +1047,13 @@
 
     function highlightFontButtons() {
       document.querySelectorAll('.body-font-btn').forEach(btn => {
-        const match = btn.getAttribute('data-body-font') === currentBodyFont;
+        const match = btn.getAttribute('data-body-font') === window.currentBodyFont;
         btn.classList.toggle('ring-2', match);
         btn.classList.toggle('ring-slate-800', match);
         btn.classList.toggle('border-slate-800', match);
       });
       document.querySelectorAll('.heading-font-btn').forEach(btn => {
-        const match = btn.getAttribute('data-heading-font') === currentHeadingFont;
+        const match = btn.getAttribute('data-heading-font') === window.currentHeadingFont;
         btn.classList.toggle('ring-2', match);
         btn.classList.toggle('ring-slate-800', match);
         btn.classList.toggle('border-slate-800', match);
@@ -1097,13 +1061,13 @@
     }
 
     function selectBodyFont(btn) {
-      currentBodyFont = btn.getAttribute('data-body-font');
+      window.currentBodyFont = btn.getAttribute('data-body-font');
       applyFonts();
     }
 
     function selectHeadingFont(btn) {
-      currentHeadingFont = btn.getAttribute('data-heading-font');
-      currentScriptFont = btn.getAttribute('data-script-font');
+      window.currentHeadingFont = btn.getAttribute('data-heading-font');
+      window.currentScriptFont = btn.getAttribute('data-script-font');
       applyFonts();
     }
 
@@ -1112,22 +1076,19 @@
       renderColorPalette();
       highlightFontButtons();
       const modal = document.getElementById('appearance-modal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
+      modal.classList.remove('hidden'); modal.classList.add('flex');
     }
 
     function closeAppearanceModal() {
       const modal = document.getElementById('appearance-modal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
+      modal.classList.add('hidden'); modal.classList.remove('flex');
     }
 
-    // 1. ĐĂNG NHẬP BẰNG MẬT KHẨU RIÊNG CỦA TỪNG ACCOUNT & QUẢN LÝ ACCOUNT
     function unlockApp(event) {
       event.preventDefault();
       const input = document.getElementById('password-input').value;
       const err = document.getElementById('password-error');
-      const matchedAccount = accounts.find(a => a.password === input);
+      const matchedAccount = window.accounts.find(a => a.password === input);
 
       if (matchedAccount) {
         err.classList.add('hidden');
@@ -1140,6 +1101,7 @@
         err.classList.remove('hidden');
       }
     }
+    window.unlockApp = unlockApp;
 
     function lockApp() {
       document.getElementById('password-input').value = '';
@@ -1151,24 +1113,22 @@
     function openAccountModal() {
       document.getElementById('old-pass-input').value = '';
       document.getElementById('new-pass-input').value = '';
-      document.getElementById('rename-account-input').value = activeAccount.name;
+      document.getElementById('rename-account-input').value = window.activeAccount.name;
       renderAccountList();
       const modal = document.getElementById('account-modal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
+      modal.classList.remove('hidden'); modal.classList.add('flex');
     }
 
     function closeAccountModal() {
       const modal = document.getElementById('account-modal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
+      modal.classList.add('hidden'); modal.classList.remove('flex');
     }
 
     function renderAccountList() {
       const container = document.getElementById('account-list-container');
       if (!container) return;
-      container.innerHTML = accounts.map(acc => {
-        const isCurrent = acc.id === activeAccount.id;
+      container.innerHTML = window.accounts.map(acc => {
+        const isCurrent = acc.id === window.activeAccount.id;
         const count = (JSON.parse(localStorage.getItem(accountStorageKey(acc.id, 'memories'))) || []).length;
         return `
           <div class="flex items-center justify-between gap-2 p-3 rounded-2xl border ${isCurrent ? 'theme-soft-badge border-current font-semibold' : 'bg-white/80 border-slate-200'}">
@@ -1186,13 +1146,14 @@
     }
 
     function promptSwitchAccount(targetId) {
-      const target = accounts.find(a => a.id === targetId);
+      const target = window.accounts.find(a => a.id === targetId);
       if (!target) return;
       const entered = prompt(`Nhập mật khẩu của account "${target.name}":`);
       if (entered === null) return;
       if (entered === target.password) {
         loadAccountState(target);
         renderAccountList();
+        window.firebaseSync?.onAccountSwitched(target.id);
         alert(`Đã chuyển sang account "${target.name}"!`);
       } else {
         alert('Mật khẩu không đúng!');
@@ -1201,40 +1162,32 @@
 
     function saveAccountName() {
       const newName = document.getElementById('rename-account-input').value.trim();
-      if (!newName) {
-        alert('Tên account không được để trống!');
-        return;
-      }
-      activeAccount.name = newName;
-      accounts = accounts.map(a => a.id === activeAccount.id ? activeAccount : a);
-      localStorage.setItem(ACCOUNTS_KEY, JSON.stringify(accounts));
+      if (!newName) return alert('Tên account không được để trống!');
+      window.activeAccount.name = newName;
+      window.accounts = window.accounts.map(a => a.id === window.activeAccount.id ? window.activeAccount : a);
+      localStorage.setItem(ACCOUNTS_KEY, JSON.stringify(window.accounts));
       updateAccountLabels();
       renderAccountList();
       alert('Đã cập nhật tên account!');
     }
+    window.saveAccountName = saveAccountName;
 
     function saveNewPassword() {
       const oldPass = document.getElementById('old-pass-input').value;
       const newPass = document.getElementById('new-pass-input').value.trim();
-      if (oldPass !== activeAccount.password) {
-        alert('Mật khẩu hiện tại của account không đúng!');
-        return;
+      if (oldPass !== window.activeAccount.password) return alert('Mật khẩu hiện tại của account không đúng!');
+      if (!newPass) return alert('Vui lòng nhập mật khẩu mới!');
+      if (window.accounts.some(a => a.id !== window.activeAccount.id && a.password === newPass)) {
+        return alert('Mật khẩu này đã được account khác sử dụng, hãy chọn mật khẩu riêng khác!');
       }
-      if (!newPass) {
-        alert('Vui lòng nhập mật khẩu mới!');
-        return;
-      }
-      if (accounts.some(a => a.id !== activeAccount.id && a.password === newPass)) {
-        alert('Mật khẩu này đã được account khác sử dụng, hãy chọn mật khẩu riêng khác!');
-        return;
-      }
-      activeAccount.password = newPass;
-      accounts = accounts.map(a => a.id === activeAccount.id ? activeAccount : a);
-      localStorage.setItem(ACCOUNTS_KEY, JSON.stringify(accounts));
+      window.activeAccount.password = newPass;
+      window.accounts = window.accounts.map(a => a.id === window.activeAccount.id ? window.activeAccount : a);
+      localStorage.setItem(ACCOUNTS_KEY, JSON.stringify(window.accounts));
       document.getElementById('old-pass-input').value = '';
       document.getElementById('new-pass-input').value = '';
       alert('Đã đổi mật khẩu cho account hiện tại thành công!');
     }
+    window.saveNewPassword = saveNewPassword;
 
     function openCreateAccountModal(fromInsideApp = false) {
       document.getElementById('new-acc-name').value = '';
@@ -1243,14 +1196,12 @@
       document.getElementById('new-acc-copy-sample').checked = !fromInsideApp;
       document.getElementById('create-acc-error').classList.add('hidden');
       const modal = document.getElementById('create-account-modal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
+      modal.classList.remove('hidden'); modal.classList.add('flex');
     }
 
     function closeCreateAccountModal() {
       const modal = document.getElementById('create-account-modal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
+      modal.classList.add('hidden'); modal.classList.remove('flex');
     }
 
     function createNewAccount(event) {
@@ -1263,26 +1214,21 @@
 
       if (!nameVal || !passVal) {
         errEl.textContent = 'Vui lòng nhập đầy đủ tên account và mật khẩu.';
-        errEl.classList.remove('hidden');
-        return;
+        return errEl.classList.remove('hidden');
       }
-
       if (passVal !== confirmVal) {
         errEl.textContent = 'Mật khẩu xác nhận không khớp.';
-        errEl.classList.remove('hidden');
-        return;
+        return errEl.classList.remove('hidden');
       }
-
-      if (accounts.some(a => a.password === passVal)) {
+      if (window.accounts.some(a => a.password === passVal)) {
         errEl.textContent = 'Mật khẩu này đã thuộc về một account khác. Hãy đặt mật khẩu riêng!';
-        errEl.classList.remove('hidden');
-        return;
+        return errEl.classList.remove('hidden');
       }
 
       const newId = 'acc_' + Date.now();
       const newAcc = { id: newId, name: nameVal, password: passVal };
-      accounts.push(newAcc);
-      localStorage.setItem(ACCOUNTS_KEY, JSON.stringify(accounts));
+      window.accounts.push(newAcc);
+      localStorage.setItem(ACCOUNTS_KEY, JSON.stringify(window.accounts));
 
       createAccountDataBundle(newId, {
         memoriesData: withSample ? defaultMemories : [],
@@ -1297,12 +1243,12 @@
       document.getElementById('main-content').classList.remove('hidden');
       startMusic();
     }
+    window.createNewAccount = createNewAccount;
 
-    // 2. LIST NHẠC TÌNH YÊU CÓ LỜI (NO-COPYRIGHT)
+    // Nhạc nền
     function playVocalMelodyNote(freq, duration = 1.35) {
       if (!audioCtx) return;
       const now = audioCtx.currentTime;
-
       const padOsc = audioCtx.createOscillator();
       const padGain = audioCtx.createGain();
       padOsc.type = 'sine';
@@ -1310,36 +1256,8 @@
       padGain.gain.setValueAtTime(0.001, now);
       padGain.gain.exponentialRampToValueAtTime(0.09, now + 0.08);
       padGain.gain.exponentialRampToValueAtTime(0.0008, now + duration);
-      padOsc.connect(padGain);
-      padGain.connect(audioCtx.destination);
-      padOsc.start(now);
-      padOsc.stop(now + duration + 0.05);
-
-      const leadOsc = audioCtx.createOscillator();
-      const vibrato = audioCtx.createOscillator();
-      const vibratoGain = audioCtx.createGain();
-      const leadGain = audioCtx.createGain();
-
-      leadOsc.type = 'triangle';
-      leadOsc.frequency.setValueAtTime(freq * 2, now);
-
-      vibrato.type = 'sine';
-      vibrato.frequency.setValueAtTime(4.8, now);
-      vibratoGain.gain.setValueAtTime(2.5, now);
-      vibrato.connect(vibratoGain);
-      vibratoGain.connect(leadOsc.frequency);
-
-      leadGain.gain.setValueAtTime(0.001, now);
-      leadGain.gain.exponentialRampToValueAtTime(0.045, now + 0.12);
-      leadGain.gain.exponentialRampToValueAtTime(0.0006, now + duration);
-
-      leadOsc.connect(leadGain);
-      leadGain.connect(audioCtx.destination);
-
-      vibrato.start(now);
-      leadOsc.start(now);
-      vibrato.stop(now + duration + 0.05);
-      leadOsc.stop(now + duration + 0.05);
+      padOsc.connect(padGain); padGain.connect(audioCtx.destination);
+      padOsc.start(now); padOsc.stop(now + duration + 0.05);
     }
 
     function updateLyricDisplay() {
@@ -1360,28 +1278,22 @@
       if (!AudioContextClass) return;
       if (!audioCtx) audioCtx = new AudioContextClass();
       if (audioCtx.state === 'suspended') audioCtx.resume();
-
       const track = vnLoveVocalTracks[currentTrackIndex];
       const stepMs = Math.round((60 / track.tempo) * 1000);
-
       updateLyricDisplay();
       playVocalMelodyNote(track.notes[noteStep % track.notes.length], 1.5);
       noteStep++;
-
       synthInterval = setInterval(() => {
         if (!isMusicPlaying || customAudioUrl) return;
-        const currentTrack = vnLoveVocalTracks[currentTrackIndex];
+        const t = vnLoveVocalTracks[currentTrackIndex];
         updateLyricDisplay();
-        playVocalMelodyNote(currentTrack.notes[noteStep % currentTrack.notes.length], 1.5);
+        playVocalMelodyNote(t.notes[noteStep % t.notes.length], 1.5);
         noteStep++;
       }, stepMs);
     }
 
     function stopSynthTrack() {
-      if (synthInterval) {
-        clearInterval(synthInterval);
-        synthInterval = null;
-      }
+      if (synthInterval) { clearInterval(synthInterval); synthInterval = null; }
     }
 
     function updateMusicUI() {
@@ -1402,54 +1314,30 @@
     function startMusic() {
       const audio = document.getElementById('bg-music');
       if (customAudioUrl) {
-        audio.src = customAudioUrl;
-        audio.volume = 0.5;
-        audio.play().then(() => {
-          isMusicPlaying = true;
-          updateMusicUI();
-        }).catch(() => {
-          isMusicPlaying = false;
-          updateMusicUI();
-        });
+        audio.src = customAudioUrl; audio.volume = 0.5;
+        audio.play().then(() => { isMusicPlaying = true; updateMusicUI(); }).catch(() => { isMusicPlaying = false; updateMusicUI(); });
       } else {
-        isMusicPlaying = true;
-        startSynthTrack();
-        updateMusicUI();
+        isMusicPlaying = true; startSynthTrack(); updateMusicUI();
       }
     }
 
     function pauseMusic() {
-      const audio = document.getElementById('bg-music');
-      audio.pause();
-      stopSynthTrack();
-      isMusicPlaying = false;
-      updateMusicUI();
+      document.getElementById('bg-music').pause();
+      stopSynthTrack(); isMusicPlaying = false; updateMusicUI();
     }
 
-    function toggleMusic() {
-      if (isMusicPlaying) {
-        pauseMusic();
-      } else {
-        startMusic();
-      }
-    }
+    function toggleMusic() { isMusicPlaying ? pauseMusic() : startMusic(); }
 
     function selectTrack(index) {
       customAudioUrl = '';
       document.getElementById('bg-music').removeAttribute('src');
       currentTrackIndex = index % vnLoveVocalTracks.length;
       noteStep = 0;
-      if (isMusicPlaying) {
-        startSynthTrack();
-      } else {
-        updateLyricDisplay();
-      }
+      isMusicPlaying ? startSynthTrack() : updateLyricDisplay();
       updateMusicUI();
     }
 
-    function cycleTrack() {
-      selectTrack(currentTrackIndex + 1);
-    }
+    function cycleTrack() { selectTrack(currentTrackIndex + 1); }
 
     function handleCustomAudio(event) {
       const file = event.target.files[0];
@@ -1457,23 +1345,14 @@
       stopSynthTrack();
       customAudioUrl = URL.createObjectURL(file);
       const audio = document.getElementById('bg-music');
-      audio.src = customAudioUrl;
-      audio.volume = 0.5;
-      audio.play().then(() => {
-        isMusicPlaying = true;
-        updateMusicUI();
-      }).catch(() => {
-        isMusicPlaying = false;
-        updateMusicUI();
-      });
+      audio.src = customAudioUrl; audio.volume = 0.5;
+      audio.play().then(() => { isMusicPlaying = true; updateMusicUI(); }).catch(() => { isMusicPlaying = false; updateMusicUI(); });
     }
 
     function toggleLyricsBox() {
       isLyricsCollapsed = !isLyricsCollapsed;
-      const line = document.getElementById('lyric-line');
-      const icon = document.getElementById('lyrics-toggle-icon');
-      line.classList.toggle('hidden', isLyricsCollapsed);
-      icon.className = isLyricsCollapsed ? 'fa-solid fa-chevron-up' : 'fa-solid fa-chevron-down';
+      document.getElementById('lyric-line').classList.toggle('hidden', isLyricsCollapsed);
+      document.getElementById('lyrics-toggle-icon').className = isLyricsCollapsed ? 'fa-solid fa-chevron-up' : 'fa-solid fa-chevron-down';
     }
 
     function renderPlaylistModal() {
@@ -1496,33 +1375,24 @@
     function openPlaylistModal() {
       renderPlaylistModal();
       const modal = document.getElementById('playlist-modal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
+      modal.classList.remove('hidden'); modal.classList.add('flex');
     }
 
     function closePlaylistModal() {
       const modal = document.getElementById('playlist-modal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
+      modal.classList.add('hidden'); modal.classList.remove('flex');
     }
 
-    // 3. HIỆU ỨNG TRÁI TIM BAY BẰNG CANVAS
+    // Canvas trái tim
     function initBlueHearts() {
       const canvas = document.getElementById('blue-hearts-canvas');
       const ctx = canvas.getContext('2d');
       let width = canvas.width = window.innerWidth;
       let height = canvas.height = window.innerHeight;
-
-      window.addEventListener('resize', () => {
-        width = canvas.width = window.innerWidth;
-        height = canvas.height = window.innerHeight;
-      });
+      window.addEventListener('resize', () => { width = canvas.width = window.innerWidth; height = canvas.height = window.innerHeight; });
 
       class BlueHeart {
-        constructor() {
-          this.reset(true);
-        }
-
+        constructor() { this.reset(true); }
         reset(initial = false) {
           this.x = Math.random() * width;
           this.y = initial ? Math.random() * height : height + 20 + Math.random() * 40;
@@ -1534,102 +1404,67 @@
           this.angle = (Math.random() - 0.5) * 0.3;
           this.colorIndex = Math.floor(Math.random() * 4);
         }
-
         update() {
           this.y -= this.speedY;
           this.x += this.speedX + Math.sin(this.y * this.swayFrequency) * this.swayAmplitude;
-          if (this.y < -30 || this.x < -40 || this.x > width + 40) {
-            this.reset();
-          }
+          if (this.y < -30 || this.x < -40 || this.x > width + 40) this.reset();
         }
-
         draw() {
-          ctx.save();
-          ctx.translate(this.x, this.y);
-          ctx.rotate(this.angle);
-          ctx.fillStyle = activeHeartColors[this.colorIndex % activeHeartColors.length];
-
+          ctx.save(); ctx.translate(this.x, this.y); ctx.rotate(this.angle);
+          ctx.fillStyle = window.activeHeartColors[this.colorIndex % window.activeHeartColors.length];
           const s = this.size / 2;
           ctx.beginPath();
           ctx.moveTo(0, s * 0.6);
           ctx.bezierCurveTo(-s * 1.5, -s * 0.6, -s * 0.8, -s * 1.8, 0, -s * 0.7);
           ctx.bezierCurveTo(s * 0.8, -s * 1.8, s * 1.5, -s * 0.6, 0, s * 0.6);
-          ctx.fill();
-
-          ctx.restore();
+          ctx.fill(); ctx.restore();
         }
       }
 
-      const count = window.innerWidth < 768 ? 22 : 38;
-      const hearts = Array.from({ length: count }, () => new BlueHeart());
-
+      const hearts = Array.from({ length: window.innerWidth < 768 ? 22 : 38 }, () => new BlueHeart());
       function animate() {
         ctx.clearRect(0, 0, width, height);
-        hearts.forEach(h => {
-          h.update();
-          h.draw();
-        });
+        hearts.forEach(h => { h.update(); h.draw(); });
         requestAnimationFrame(animate);
       }
       animate();
     }
 
-    // 4. BỘ NÉN ẢNH NỀN BẰNG CANVAS
+    // Nén ảnh
     function compressImage(file, maxWidth = 800, quality = 0.7) {
       return new Promise((resolve, reject) => {
         const reader = new FileReader();
-        reader.onload = function(event) {
+        reader.onload = event => {
           const img = new Image();
-          img.onload = function() {
+          img.onload = () => {
             const canvas = document.createElement('canvas');
-            let width = img.width;
-            let height = img.height;
-
-            if (width > maxWidth) {
-              height = Math.round((height * maxWidth) / width);
-              width = maxWidth;
-            }
-
-            canvas.width = width;
-            canvas.height = height;
-            const ctx = canvas.getContext('2d');
-            ctx.drawImage(img, 0, 0, width, height);
-
-            const compressedDataUrl = canvas.toDataURL('image/jpeg', quality);
-            resolve({
-              dataUrl: compressedDataUrl,
-              originalSize: (file.size / 1024).toFixed(0),
-              compressedSize: Math.round((compressedDataUrl.length * 3) / 4 / 1024)
-            });
+            let w = img.width, h = img.height;
+            if (w > maxWidth) { h = Math.round((h * maxWidth) / w); w = maxWidth; }
+            canvas.width = w; canvas.height = h;
+            canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+            const dataUrl = canvas.toDataURL('image/jpeg', quality);
+            resolve({ dataUrl, originalSize: (file.size / 1024).toFixed(0), compressedSize: Math.round((dataUrl.length * 3) / 4 / 1024) });
           };
-          img.onerror = reject;
-          img.src = event.target.result;
+          img.onerror = reject; img.src = event.target.result;
         };
-        reader.onerror = reject;
-        reader.readAsDataURL(file);
+        reader.onerror = reject; reader.readAsDataURL(file);
       });
     }
 
     async function handleImageUpload(event) {
       const file = event.target.files[0];
       if (!file) return;
-
       const status = document.getElementById('compress-status');
       const saveBtn = document.getElementById('save-memory-btn');
-      status.classList.remove('hidden');
-      status.textContent = 'Đang nén ảnh để tối ưu dung lượng...';
+      status.classList.remove('hidden'); status.textContent = 'Đang nén ảnh để tối ưu dung lượng...';
       saveBtn.disabled = true;
-
       try {
         const result = await compressImage(file, 800, 0.7);
         uploadedImageBase64 = result.dataUrl;
-
         const preview = document.getElementById('image-preview');
-        const placeholder = document.getElementById('upload-placeholder');
         preview.src = uploadedImageBase64;
         preview.classList.remove('hidden');
-        placeholder.classList.add('hidden');
-
+        document.getElementById('upload-placeholder').classList.add('hidden');
         status.textContent = `Đã nén ảnh thành công: ${result.originalSize} KB → ${result.compressedSize} KB`;
       } catch (err) {
         status.textContent = 'Không thể xử lý ảnh này, vui lòng thử ảnh khác.';
@@ -1639,25 +1474,17 @@
       }
     }
 
-    // 5. ĐỒNG HỒ ĐẾM NGÀY YÊU
     function updateLoveCounter() {
-      const start = new Date(startDateStr + 'T00:00:00');
-      const now = new Date();
-      const diff = Math.max(0, now - start);
-
-      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
-      const minutes = Math.floor((diff / (1000 * 60)) % 60);
-      const seconds = Math.floor((diff / 1000) % 60);
-
-      document.getElementById('days-count').textContent = days;
-      document.getElementById('hours-count').textContent = hours.toString().padStart(2, '0');
-      document.getElementById('minutes-count').textContent = minutes.toString().padStart(2, '0');
-      document.getElementById('seconds-count').textContent = seconds.toString().padStart(2, '0');
-
-      const [y, m, d] = startDateStr.split('-');
+      const start = new Date(window.startDateStr + 'T00:00:00');
+      const diff = Math.max(0, new Date() - start);
+      document.getElementById('days-count').textContent = Math.floor(diff / (1000 * 60 * 60 * 24));
+      document.getElementById('hours-count').textContent = Math.floor((diff / (1000 * 60 * 60)) % 24).toString().padStart(2, '0');
+      document.getElementById('minutes-count').textContent = Math.floor((diff / (1000 * 60)) % 60).toString().padStart(2, '0');
+      document.getElementById('seconds-count').textContent = Math.floor((diff / 1000) % 60).toString().padStart(2, '0');
+      const [y, m, d] = window.startDateStr.split('-');
       document.getElementById('start-date-display').textContent = `${d}/${m}/${y}`;
     }
+    window.updateLoveCounter = updateLoveCounter;
 
     function formatDateVN(dateStr) {
       if (!dateStr) return '';
@@ -1665,9 +1492,8 @@
       return `${d}/${m}/${y}`;
     }
 
-    // 6. RENDER TIMELINE & GALLERY
     function renderAll() {
-      const sorted = [...memories].sort((a, b) => new Date(a.date) - new Date(b.date));
+      const sorted = [...window.memories].sort((a, b) => new Date(a.date) - new Date(b.date));
       const timelineContainer = document.getElementById('timeline-container');
       const galleryContainer = document.getElementById('gallery-container');
 
@@ -1678,8 +1504,7 @@
             <p class="theme-accent-text font-semibold text-lg">Chưa có kỷ niệm nào trong account này.</p>
             <p class="text-slate-400 text-sm mt-1">Hãy nhấn nút "Thêm Kỷ Niệm Mới" để bắt đầu nhé!</p>
           </div>`;
-        timelineContainer.innerHTML = emptyHTML;
-        galleryContainer.innerHTML = emptyHTML;
+        timelineContainer.innerHTML = emptyHTML; galleryContainer.innerHTML = emptyHTML;
         return;
       }
 
@@ -1692,9 +1517,7 @@
             <div class="hidden md:flex absolute left-1/2 transform -translate-x-1/2 w-10 h-10 rounded-full theme-btn-primary items-center justify-center shadow-lg border-4 border-white z-10">
               <i class="fa-solid fa-heart text-sm"></i>
             </div>
-
             <div class="hidden md:block md:w-1/2"></div>
-
             <div class="w-full md:w-1/2 ${isEven ? 'md:pl-12' : 'md:pr-12'}">
               <div class="glass-card rounded-3xl overflow-hidden transition transform hover:-translate-y-1 hover:shadow-xl group">
                 <div class="relative overflow-hidden cursor-pointer" onclick="openLightbox(${item.id})">
@@ -1741,23 +1564,22 @@
             </div>
           </div>
         </div>
-      `;}).join('');
+      `;
+      }).join('');
     }
+    window.renderAll = renderAll;
 
     function switchView(view) {
       const timelineView = document.getElementById('timeline-view');
       const galleryView = document.getElementById('gallery-view');
       const tabTimeline = document.getElementById('tab-timeline');
       const tabGallery = document.getElementById('tab-gallery');
-
       if (view === 'timeline') {
-        timelineView.classList.remove('hidden');
-        galleryView.classList.add('hidden');
+        timelineView.classList.remove('hidden'); galleryView.classList.add('hidden');
         tabTimeline.className = 'px-6 py-2 rounded-full font-semibold text-sm transition theme-btn-primary shadow-md';
         tabGallery.className = 'px-6 py-2 rounded-full font-semibold text-sm transition theme-accent-text hover:bg-white/60';
       } else {
-        timelineView.classList.add('hidden');
-        galleryView.classList.remove('hidden');
+        timelineView.classList.add('hidden'); galleryView.classList.remove('hidden');
         tabGallery.className = 'px-6 py-2 rounded-full font-semibold text-sm transition theme-btn-primary shadow-md';
         tabTimeline.className = 'px-6 py-2 rounded-full font-semibold text-sm transition theme-accent-text hover:bg-white/60';
       }
@@ -1767,66 +1589,48 @@
       event.preventDefault();
       const editingIdStr = document.getElementById('editing-memory-id').value;
       const isEditing = Boolean(editingIdStr);
-      const finalImage = uploadedImageBase64;
-
-      if (!finalImage) {
-        alert('Bạn hãy chọn một bức ảnh kỷ niệm nhé!');
-        return;
-      }
+      if (!uploadedImageBase64) return alert('Bạn hãy chọn một bức ảnh kỷ niệm nhé!');
 
       const titleVal = document.getElementById('memory-title').value.trim();
       const dateVal = document.getElementById('memory-date').value;
       const descVal = document.getElementById('memory-desc').value.trim();
-      const memKey = accountStorageKey(activeAccount.id, 'memories');
+      const memKey = accountStorageKey(window.activeAccount.id, 'memories');
 
       if (isEditing) {
         const targetId = Number(editingIdStr);
-        const idx = memories.findIndex(m => m.id === targetId);
+        const idx = window.memories.findIndex(m => m.id === targetId);
         if (idx === -1) return;
-        const backup = { ...memories[idx] };
-        memories[idx] = {
-          ...memories[idx],
-          title: titleVal,
-          date: dateVal,
-          desc: descVal,
-          image: finalImage
-        };
+        const backup = { ...window.memories[idx] };
+        window.memories[idx] = { ...window.memories[idx], title: titleVal, date: dateVal, desc: descVal, image: uploadedImageBase64 };
         try {
-          localStorage.setItem(memKey, JSON.stringify(memories));
-          renderAll();
-          closeAddModal();
+          localStorage.setItem(memKey, JSON.stringify(window.memories));
+          renderAll(); closeAddModal();
         } catch (e) {
-          memories[idx] = backup;
+          window.memories[idx] = backup;
           alert('Bộ nhớ trình duyệt đã đầy! Hãy chọn ảnh nhẹ hơn hoặc xóa bớt kỷ niệm cũ.');
         }
       } else {
-        const newMemory = {
-          id: Date.now(),
-          title: titleVal,
-          date: dateVal,
-          desc: descVal,
-          image: finalImage
-        };
-
-        memories.push(newMemory);
+        const newMemory = { id: Date.now(), title: titleVal, date: dateVal, desc: descVal, image: uploadedImageBase64 };
+        window.memories.push(newMemory);
         try {
-          localStorage.setItem(memKey, JSON.stringify(memories));
-          renderAll();
-          closeAddModal();
+          localStorage.setItem(memKey, JSON.stringify(window.memories));
+          renderAll(); closeAddModal();
         } catch (e) {
-          memories.pop();
+          window.memories.pop();
           alert('Bộ nhớ trình duyệt đã đầy! Hãy xóa bớt một vài kỷ niệm cũ.');
         }
       }
     }
+    window.saveMemory = saveMemory;
 
     function deleteMemory(id) {
       if (confirm('Bạn có chắc chắn muốn xóa kỷ niệm này không?')) {
-        memories = memories.filter(m => m.id !== id);
-        localStorage.setItem(accountStorageKey(activeAccount.id, 'memories'), JSON.stringify(memories));
+        window.memories = window.memories.filter(m => m.id !== id);
+        localStorage.setItem(accountStorageKey(window.activeAccount.id, 'memories'), JSON.stringify(window.memories));
         renderAll();
       }
     }
+    window.deleteMemory = deleteMemory;
 
     function openAddModal() {
       document.getElementById('memory-form').reset();
@@ -1840,89 +1644,309 @@
       document.getElementById('compress-status').classList.add('hidden');
       document.getElementById('memory-date').value = new Date().toISOString().split('T')[0];
       const modal = document.getElementById('memory-modal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
+      modal.classList.remove('hidden'); modal.classList.add('flex');
     }
 
     function openEditModal(id) {
-      const item = memories.find(m => m.id === id);
+      const item = window.memories.find(m => m.id === id);
       if (!item) return;
-
       document.getElementById('memory-form').reset();
       document.getElementById('editing-memory-id').value = String(item.id);
       document.querySelector('#memory-modal-title span').textContent = 'Chỉnh Sửa Kỷ Niệm';
       document.getElementById('save-memory-btn-text').textContent = 'Cập Nhật Kỷ Niệm';
-
       document.getElementById('memory-title').value = item.title;
       document.getElementById('memory-date').value = item.date;
       document.getElementById('memory-desc').value = item.desc;
-
       uploadedImageBase64 = item.image;
       const preview = document.getElementById('image-preview');
-      const placeholder = document.getElementById('upload-placeholder');
-      preview.src = item.image;
-      preview.classList.remove('hidden');
-      placeholder.classList.add('hidden');
+      preview.src = item.image; preview.classList.remove('hidden');
+      document.getElementById('upload-placeholder').classList.add('hidden');
       document.getElementById('edit-image-hint').classList.remove('hidden');
       document.getElementById('compress-status').classList.add('hidden');
-
       const modal = document.getElementById('memory-modal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
+      modal.classList.remove('hidden'); modal.classList.add('flex');
     }
 
     function closeAddModal() {
       const modal = document.getElementById('memory-modal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
+      modal.classList.add('hidden'); modal.classList.remove('flex');
     }
 
     function openDateModal() {
-      document.getElementById('start-date-input').value = startDateStr;
+      document.getElementById('start-date-input').value = window.startDateStr;
       const modal = document.getElementById('date-modal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
+      modal.classList.remove('hidden'); modal.classList.add('flex');
     }
 
     function closeDateModal() {
       const modal = document.getElementById('date-modal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
+      modal.classList.add('hidden'); modal.classList.remove('flex');
     }
 
     function saveStartDate() {
       const newDate = document.getElementById('start-date-input').value;
       if (newDate) {
-        startDateStr = newDate;
-        localStorage.setItem(accountStorageKey(activeAccount.id, 'start_date'), startDateStr);
+        window.startDateStr = newDate;
+        localStorage.setItem(accountStorageKey(window.activeAccount.id, 'start_date'), window.startDateStr);
         updateLoveCounter();
       }
       closeDateModal();
     }
+    window.saveStartDate = saveStartDate;
 
     function openLightbox(id) {
-      const item = memories.find(m => m.id === id);
+      const item = window.memories.find(m => m.id === id);
       if (!item) return;
       document.getElementById('lightbox-img').src = item.image;
       document.getElementById('lightbox-title').textContent = item.title;
       document.getElementById('lightbox-date').textContent = formatDateVN(item.date);
       document.getElementById('lightbox-desc').textContent = item.desc;
       const lb = document.getElementById('lightbox');
-      lb.classList.remove('hidden');
-      lb.classList.add('flex');
+      lb.classList.remove('hidden'); lb.classList.add('flex');
     }
 
     function closeLightbox() {
       const lb = document.getElementById('lightbox');
-      lb.classList.add('hidden');
-      lb.classList.remove('flex');
+      lb.classList.add('hidden'); lb.classList.remove('flex');
     }
 
-    // Khởi chạy
-    loadAccountState(activeAccount);
+    // Khởi chạy giao diện cục bộ
+    loadAccountState(window.activeAccount);
     updateMusicUI();
     initBlueHearts();
     setInterval(updateLoveCounter, 1000);
+  </script>
+
+  <!-- ĐỒNG BỘ FIREBASE FIRESTORE -->
+  <script type="module">
+    import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
+    import {
+      getFirestore,
+      doc,
+      getDoc,
+      setDoc,
+      collection,
+      deleteDoc,
+      onSnapshot
+    } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
+
+    // 1. Thay bằng cấu hình thật từ Firebase Console
+    const firebaseConfig = {
+      apiKey: 'YOUR_API_KEY',
+      authDomain: 'YOUR_PROJECT.firebaseapp.com',
+      projectId: 'YOUR_PROJECT_ID',
+      storageBucket: 'YOUR_PROJECT.appspot.com',
+      messagingSenderId: 'YOUR_SENDER_ID',
+      appId: 'YOUR_APP_ID'
+    };
+
+    const SYNC_SPACE_ID = 'long_nhung_default_space';
+    const badgeEl = document.getElementById('cloud-sync-badge');
+    const badgeTextEl = document.getElementById('cloud-sync-text');
+
+    function setSyncStatus(text, tone = 'neutral') {
+      if (!badgeEl || !badgeTextEl) return;
+      badgeTextEl.textContent = text;
+      badgeEl.className = 'inline-flex items-center gap-1.5 text-[11px] px-3 py-1.5 rounded-full border border-white shadow-sm font-semibold ' + (
+        tone === 'ok' ? 'bg-emerald-50/90 text-emerald-700' :
+        tone === 'busy' ? 'bg-sky-50/90 text-sky-700' :
+        tone === 'warn' ? 'bg-amber-50/90 text-amber-700' :
+        'bg-white/80 text-slate-500'
+      );
+    }
+
+    const isConfigReady = firebaseConfig.apiKey && !firebaseConfig.apiKey.startsWith('YOUR_');
+    if (!isConfigReady) {
+      setSyncStatus('Cloud: Chờ điền firebaseConfig', 'warn');
+    } else {
+      const app = initializeApp(firebaseConfig);
+      const db = getFirestore(app);
+      const spaceDocRef = doc(db, 'syncSpaces', SYNC_SPACE_ID);
+
+      let unsubscribeAccount = null;
+      let isApplyingRemote = false;
+
+      async function syncAccountsToCloud() {
+        if (isApplyingRemote || !window.accounts) return;
+        setSyncStatus('Cloud: Đang lưu account...', 'busy');
+        try {
+          await setDoc(spaceDocRef, { accounts: window.accounts, updatedAt: Date.now() }, { merge: true });
+          setSyncStatus('Cloud: Đã đồng bộ', 'ok');
+        } catch (e) {
+          setSyncStatus('Cloud: Lỗi đồng bộ', 'warn');
+        }
+      }
+
+      async function syncActiveAccountToCloud() {
+        if (isApplyingRemote || !window.activeAccount) return;
+        const accId = window.activeAccount.id;
+        setSyncStatus('Cloud: Đang đồng bộ...', 'busy');
+        try {
+          const profileRef = doc(db, 'syncSpaces', SYNC_SPACE_ID, 'profiles', accId);
+          await setDoc(profileRef, {
+            id: accId,
+            name: window.activeAccount.name,
+            startDate: window.startDateStr,
+            themeId: window.currentThemeId,
+            customMix: window.customMixConfig,
+            bodyFont: window.currentBodyFont,
+            headingFont: window.currentHeadingFont,
+            scriptFont: window.currentScriptFont,
+            updatedAt: Date.now()
+          }, { merge: true });
+
+          const memColRef = collection(db, 'syncSpaces', SYNC_SPACE_ID, 'profiles', accId, 'memories');
+          for (const m of (window.memories || [])) {
+            await setDoc(doc(memColRef, String(m.id)), m);
+          }
+          setSyncStatus('Cloud: Đã đồng bộ', 'ok');
+        } catch (e) {
+          setSyncStatus('Cloud: Lỗi đồng bộ', 'warn');
+        }
+      }
+
+      async function pullAccountsFromCloud() {
+        try {
+          const snap = await getDoc(spaceDocRef);
+          if (!snap.exists()) {
+            await syncAccountsToCloud();
+            return;
+          }
+          const data = snap.data();
+          if (Array.isArray(data.accounts) && data.accounts.length > 0) {
+            window.accounts = data.accounts;
+            localStorage.setItem('long_nhung_accounts_v1', JSON.stringify(window.accounts));
+          }
+          setSyncStatus('Cloud: Đã đồng bộ', 'ok');
+        } catch (e) {
+          setSyncStatus('Cloud: Offline / Lỗi', 'warn');
+        }
+      }
+
+      function subscribeActiveAccountRealtime(accId) {
+        if (unsubscribeAccount) unsubscribeAccount();
+        const profileRef = doc(db, 'syncSpaces', SYNC_SPACE_ID, 'profiles', accId);
+        const memColRef = collection(db, 'syncSpaces', SYNC_SPACE_ID, 'profiles', accId, 'memories');
+
+        const unsubProfile = onSnapshot(profileRef, snap => {
+          if (!snap.exists() || !window.activeAccount || window.activeAccount.id !== accId) return;
+          const p = snap.data();
+          isApplyingRemote = true;
+          try {
+            if (p.name) {
+              window.activeAccount.name = p.name;
+              window.accounts = window.accounts.map(a => a.id === accId ? { ...a, name: p.name } : a);
+              localStorage.setItem('long_nhung_accounts_v1', JSON.stringify(window.accounts));
+            }
+            if (p.startDate) {
+              window.startDateStr = p.startDate;
+              localStorage.setItem(`long_nhung_acc_${accId}_start_date`, p.startDate);
+            }
+            if (p.themeId) {
+              window.currentThemeId = p.themeId;
+              localStorage.setItem(`long_nhung_acc_${accId}_theme`, p.themeId);
+            }
+            if (p.customMix) {
+              window.customMixConfig = p.customMix;
+              localStorage.setItem(`long_nhung_acc_${accId}_custom_mix`, JSON.stringify(p.customMix));
+            }
+            if (p.bodyFont) window.currentBodyFont = p.bodyFont;
+            if (p.headingFont) window.currentHeadingFont = p.headingFont;
+            if (p.scriptFont) window.currentScriptFont = p.scriptFont;
+
+            window.updateAccountLabels?.();
+            window.applyTheme?.(window.currentThemeId, false);
+            window.applyFonts?.(false);
+            window.updateLoveCounter?.();
+            setSyncStatus('Cloud: Đã đồng bộ', 'ok');
+          } finally {
+            isApplyingRemote = false;
+          }
+        });
+
+        const unsubMems = onSnapshot(memColRef, querySnap => {
+          if (!window.activeAccount || window.activeAccount.id !== accId) return;
+          isApplyingRemote = true;
+          try {
+            const cloudMems = [];
+            querySnap.forEach(d => cloudMems.push(d.data()));
+            window.memories = cloudMems;
+            localStorage.setItem(`long_nhung_acc_${accId}_memories`, JSON.stringify(cloudMems));
+            window.renderAll?.();
+            setSyncStatus('Cloud: Đã đồng bộ', 'ok');
+          } finally {
+            isApplyingRemote = false;
+          }
+        });
+
+        unsubscribeAccount = () => { unsubProfile(); unsubMems(); };
+      }
+
+      window.firebaseSync = {
+        onAccountSwitched: async (accId) => {
+          subscribeActiveAccountRealtime(accId);
+          await syncActiveAccountToCloud();
+        }
+      };
+
+      const origUnlockApp = window.unlockApp;
+      window.unlockApp = async function (event) {
+        event.preventDefault();
+        await pullAccountsFromCloud();
+        origUnlockApp(event);
+        if (window.activeAccount && !document.getElementById('main-content')?.classList.contains('hidden')) {
+          subscribeActiveAccountRealtime(window.activeAccount.id);
+          await syncActiveAccountToCloud();
+        }
+      };
+
+      const origCreateNewAccount = window.createNewAccount;
+      window.createNewAccount = async function (event) {
+        origCreateNewAccount(event);
+        await syncAccountsToCloud();
+        if (window.activeAccount) {
+          subscribeActiveAccountRealtime(window.activeAccount.id);
+          await syncActiveAccountToCloud();
+        }
+      };
+
+      const origSaveNewPassword = window.saveNewPassword;
+      window.saveNewPassword = async function () {
+        origSaveNewPassword();
+        await syncAccountsToCloud();
+      };
+
+      const origSaveAccountName = window.saveAccountName;
+      window.saveAccountName = async function () {
+        origSaveAccountName();
+        await syncAccountsToCloud();
+        await syncActiveAccountToCloud();
+      };
+
+      const origSaveMemory = window.saveMemory;
+      window.saveMemory = async function (event) {
+        origSaveMemory(event);
+        await syncActiveAccountToCloud();
+      };
+
+      const origDeleteMemory = window.deleteMemory;
+      window.deleteMemory = async function (id) {
+        const prevLen = window.memories?.length ?? 0;
+        origDeleteMemory(id);
+        if (window.activeAccount && (window.memories?.length ?? 0) < prevLen) {
+          await deleteDoc(doc(db, 'syncSpaces', SYNC_SPACE_ID, 'profiles', window.activeAccount.id, 'memories', String(id)));
+          await syncActiveAccountToCloud();
+        }
+      };
+
+      const origSaveStartDate = window.saveStartDate;
+      window.saveStartDate = async function () {
+        origSaveStartDate();
+        await syncActiveAccountToCloud();
+      };
+
+      pullAccountsFromCloud();
+    }
   </script>
 </body>
 </html>
